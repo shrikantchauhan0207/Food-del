@@ -49,6 +49,7 @@ const StoreContextProvider = (props) => {
 
   const fetchFoodList = async () => {
     const response = await axios.get(url + "/api/food/list");
+    return response.data;
   };
 
   const loadCartData = async (token) => {
@@ -81,6 +82,7 @@ const StoreContextProvider = (props) => {
     url,
     token,
     setToken,
+    fetchFoodList
   };
 
   return (
