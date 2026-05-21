@@ -9,6 +9,21 @@
     width: max(10%,80px);
 }
 
+.navbar-right{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
 .navbar .profile{
     width: 40px;
+}
+
+.logout-button{
+    padding: 8px 14px;
+    border: none;
+    border-radius: 8px;
+    background: #eb5757;
+    color: white;
+    cursor: pointer;
 }

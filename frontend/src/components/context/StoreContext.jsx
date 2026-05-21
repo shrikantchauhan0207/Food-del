@@ -1,14 +1,14 @@
 import { createContext, useEffect, useState } from "react";
 import axios from "axios";
-import { food_list } from "../../assets/assets";
+import { food_list as staticFoodList } from "../../assets/assets";
 export const StoreContext = createContext(null);
 
 const StoreContextProvider = (props) => {
   const [cartItems, setCartItems] = useState({});
+  const [food_list, setFoodList] = useState(staticFoodList);
   const url = "http://localhost:4000";
   const [token, setToken] = useState("");
 
-  //remove food_list state 
 
   const addToCart = async (itemId) => {
     if (!cartItems[itemId]) {
@@ -39,9 +39,16 @@ const StoreContextProvider = (props) => {
   const getTotalCartAmount = () => {
     let totalAmount = 0;
     for (const item in cartItems) {
-      if (cartItems[item] > 0) {
-        let itemInfo = food_list.find((product) => product._id === item);
-        totalAmount += itemInfo.price * cartItems[item];
+      const quantity = cartItems[item];
+      if (quantity > 0) {
+        const itemInfo = food_list.find(
+          (product) => String(product._id) === String(item)
+        );
+        if (!itemInfo) {
+          console.warn("Cart item not found in food_list:", item);
+          continue;
+        }
+        totalAmount += itemInfo.price * quantity;
       }
     }
     return totalAmount;
@@ -49,6 +56,15 @@ const StoreContextProvider = (props) => {
 
   const fetchFoodList = async () => {
     const response = await axios.get(url + "/api/food/list");
+    if (response.data.success && Array.isArray(response.data.data)) {
+      setFoodList((prevFoods) => {
+        const existingIds = new Set(prevFoods.map((product) => String(product._id)));
+        const backendFoods = response.data.data.filter(
+          (item) => !existingIds.has(String(item._id))
+        );
+        return [...prevFoods, ...backendFoods];
+      });
+    }
     return response.data;
   };
 

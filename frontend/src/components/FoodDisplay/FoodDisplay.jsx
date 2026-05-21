@@ -4,14 +4,8 @@ import FoodItem from '../FoodItem/FoodItem'
 import './FoodDisplay.css'
 
 const FoodDisplay = ({category}) => {
-    const [foods, setFoods] = React.useState([]);
-    const {url, food_list, fetchFoodList} = useContext(StoreContext)
-    fetchFoodList().then((data)=>{
-      setFoods([...food_list, ...data.data]);
-      
-    }).catch((err)=>{
-      console.log(err);
-    })
+    const {url, food_list} = useContext(StoreContext)
+    const foods = food_list;
 
   return (
     <div className='food-display' id='food-display'>
